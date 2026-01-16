@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도메인 B - 도착 페이지</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .domain-info {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        button {
+            background: #f5576c;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #e04559;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+        }
+        .info {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            font-size: 12px;
+            color: #666;
+            text-align: left;
+        }
+        .param-check {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+        }
+        .param-check.error {
+            background: #ffebee;
+            border-left-color: #f44336;
+        }
+        .param-value {
+            font-family: monospace;
+            background: #f5f5f5;
+            padding: 5px;
+            margin-top: 10px;
+            border-radius: 3px;
+            word-break: break-all;
+        }
+    </style>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PWF7J6GW');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+    <div class="container">
+        <h1>도메인 B</h1>
+        <p class="domain-info">도착 페이지 (Domain B)</p>
+        
+        <div id="paramCheck"></div>
+        
+        <button onclick="window.location.href='domain-a.html'">도메인 A로 돌아가기</button>
+        
+        <div class="info">
+            <strong>확인 사항:</strong><br>
+            • URL에 _gl 파라미터가 있는지 확인<br>
+            • 개발자 도구 → Application → Cookies 확인<br>
+            • GA4에서 세션이 유지되는지 확인
+        </div>
+    </div>
+
+    <script>
+        // URL에서 _gl 파라미터 확인
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const glParam = urlParams.get('_gl');
+            const paramCheckDiv = document.getElementById('paramCheck');
+            
+            if (glParam) {
+                paramCheckDiv.className = 'param-check';
+                paramCheckDiv.innerHTML = `
+                    <strong style="color: #4caf50;">✓ _gl 파라미터 감지됨!</strong>
+                    <div class="param-value">_gl=${glParam}</div>
+                    <p style="margin-top: 10px; font-size: 12px;">
+                        교차 도메인 추적이 정상적으로 작동하고 있습니다.
+                    </p>
+                `;
+                console.log('_gl 파라미터:', glParam);
+            } else {
+                paramCheckDiv.className = 'param-check error';
+                paramCheckDiv.innerHTML = `
+                    <strong style="color: #f44336;">✗ _gl 파라미터가 없습니다</strong>
+                    <p style="margin-top: 10px; font-size: 12px;">
+                        교차 도메인 추적이 작동하지 않고 있습니다.<br>
+                        GA4 설정 또는 스크립트를 확인해주세요.
+                    </p>
+                `;
+                console.warn('_gl 파라미터가 URL에 없습니다.');
+            }
+            
+            // 전체 URL 출력
+            console.log('현재 URL:', window.location.href);
+        });
+    </script>
+</body>
+</html>
